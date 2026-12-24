@@ -1,19 +1,9 @@
-import { createClient } from 'contentful-management';
 import { globalConstants } from '../utils';
 
 class VwoAppActionService {
   constructor(sdk) {
     this.sdk = sdk;
-    this.cma = createClient(
-      { apiAdapter: sdk.cmaAdapter },
-      {
-        type: 'plain',
-        defaults: {
-          environmentId: sdk.ids.environment,
-          spaceId: sdk.ids.space,
-        },
-      }
-    );
+    this.cma = sdk.cma;
     this.actionId = null;
   }
 
@@ -23,7 +13,7 @@ class VwoAppActionService {
    */
   async initialize() {
     try {
-      const appActions = await this.cma.appAction.getManyForEnvironment({});
+      const appActions = await this.cma.appAction.getManyForEnvironment({ appDefinitionId: this.sdk.ids.app });
 
       const appAction = appActions.items.find((action) => action.name === globalConstants.VWO_APP_ACTION_NAME);
 

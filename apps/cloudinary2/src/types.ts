@@ -7,6 +7,9 @@ export interface AppInstallationParameters {
   quality: string;
   format: string;
   showUploadButton: string;
+  /** When true, only show "Select an asset" button; hide the image/video dropdown. */
+  showAssetButtonOnly?: string;
+  imageEditorOverlays: string[];
 }
 
 export interface BackendParameters {
@@ -33,6 +36,8 @@ export type CloudinaryAsset = {
   resource_type: string;
   original_url?: string;
   original_secure_url?: string;
+  original_raw_transformation?: string;
+  original_transformed_url?: string;
   raw_transformation?: string;
 };
 
@@ -43,6 +48,8 @@ export interface MediaLibraryResult {
   assets: MediaLibraryResultAsset[];
   mlId: string;
 }
+
+export type ResourceTypeFilter = 'image' | 'video' | 'all';
 
 export interface MediaLibraryResultAsset {
   public_id: string;

@@ -1,0 +1,52 @@
+{
+  "name": "global-find-replace",
+  "version": "0.3.0",
+  "private": true,
+  "dependencies": {
+    "@contentful/app-sdk": "4.58.2",
+    "@contentful/f36-components": "^4.81.1",
+    "@contentful/f36-icons": "^4.29.1",
+    "@contentful/f36-tokens": "4.2.0",
+    "@contentful/react-apps-toolkit": "1.2.19",
+    "@contentful/rich-text-plain-text-renderer": "^17.2.1",
+    "@emotion/css": "^11.13.5",
+    "@sentry/react": "^10.58.0",
+    "contentful-management": "11.69.2",
+    "diff": "^8.0.3",
+    "emotion": "11.0.0",
+    "happy-dom": "^20.10.4",
+    "lodash": "^4.17.23",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "scripts": {
+    "start": "vite --port 3001",
+    "install-ci": "npm ci",
+    "build": "tsc && vite build",
+    "test": "vitest",
+    "lint": "eslint src",
+    "create-app-definition": "contentful-app-scripts create-app-definition",
+    "add-locations": "contentful-app-scripts add-locations",
+    "format": "npx prettier --write src",
+    "upload": "contentful-app-scripts upload --bundle-dir ./dist",
+    "upload-ci": "contentful-app-scripts upload --ci --bundle-dir ./dist  --organization-id $CONTENTFUL_ORG_ID --definition-id $CONTENTFUL_APP_DEF_ID --token $CONTENTFUL_ACCESS_TOKEN",
+    "deploy": "contentful-app-scripts upload --ci --bundle-dir ./dist --organization-id ${DEFINITIONS_ORG_ID} --definition-id 5XTeCQ0fBl6oLUc01eM5Mx --token ${CONTENTFUL_CMA_TOKEN}"
+  },
+  "devDependencies": {
+    "@contentful/app-scripts": "^2.5.12",
+    "@eslint/js": "^9.39.2",
+    "@testing-library/react": "16.3.2",
+    "@types/lodash": "^4.17.26",
+    "@types/node": "24.3.0",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.2.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.61.1",
+    "vite": "8.0.16",
+    "vitest": "4.1.9"
+  }
+}

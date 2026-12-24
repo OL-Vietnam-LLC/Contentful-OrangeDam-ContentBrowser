@@ -75,7 +75,7 @@ export default class ConfigScreen extends React.Component {
           "required": false,
           "validations": [],
           "defaultValue": {
-            "en-US": "[VWO] FME Entry"
+            [this.props.sdk.locales.default]: '[VWO] FME Entry',
           },
           "disabled": false,
           "omitted": false
@@ -231,7 +231,19 @@ export default class ConfigScreen extends React.Component {
     );
 
     if (needsVariationContainerInSpace) {
-      await this.createVariationContainerContentType();
+      try {
+        await this.createVariationContainerContentType();
+      } catch (e) {
+        const reasons = e?.details?.reasons || [];
+        const limitReached =
+          reasons.includes("usageExceeded") || e?.sys?.id === "AccessDenied";
+        this.props.sdk.notifier.error(
+          limitReached
+            ? "The VWO FME app needs to create a content type, but this environment has reached its content type limit. Free up a content type or raise the limit, then try installing again."
+            : "The VWO FME app could not create its content type. Please try again."
+        );
+        return false;
+      }
     }
 
     const res = await this.saveEnabledContentTypes(
@@ -248,6 +260,9 @@ export default class ConfigScreen extends React.Component {
       return false;
     }
 
+    // Get current state of EditorInterface to avoid version mismatch errors
+    const currentState = await this.props.sdk.app.getCurrentState();
+
     return {
       parameters: {
         accessToken: config.accessToken,
@@ -255,6 +270,7 @@ export default class ConfigScreen extends React.Component {
       },
       targetState: {
         EditorInterface: {
+          ...currentState?.EditorInterface,
           [VARIATION_CONTAINER_ID]: { editor: true, sidebar: { position: 0 } }
         }
       },

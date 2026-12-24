@@ -1,5 +1,87 @@
 # Changelog
 
+## [1.6.4](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.6.3...thrillworks-flex-fields-app-v1.6.4) (2026-09-02)
+
+
+### Bug Fixes
+
+* **deps:** bump @contentful/app-sdk from 4.45.0 to 4.58.2 in /apps/flexfields in the production-dependencies group ([#8463](https://github.com/contentful/marketplace-partner-apps/issues/8463)) ([2133f82](https://github.com/contentful/marketplace-partner-apps/commit/2133f82099a2c7c8af2fddfc2d9a2d8010a04b3f))
+* **flexfields:** Condition for boolean fields [] ([#8446](https://github.com/contentful/marketplace-partner-apps/issues/8446)) ([6f40408](https://github.com/contentful/marketplace-partner-apps/commit/6f404084f8741a067cfc9e1afdd9a6423dd067ab))
+
+## [1.6.3](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.6.2...thrillworks-flex-fields-app-v1.6.3) (2026-06-18)
+
+
+### Bug Fixes
+
+* **deps:** bump axios from 1.13.5 to 1.15.0 in /apps/flexfields ([#8141](https://github.com/contentful/marketplace-partner-apps/issues/8141)) ([ee23b5c](https://github.com/contentful/marketplace-partner-apps/commit/ee23b5ce88e00be9a158f6cd5cf9ca901475cc3d))
+* **deps:** bump qs from 6.14.2 to 6.15.2 in /apps/flexfields ([#8229](https://github.com/contentful/marketplace-partner-apps/issues/8229)) ([efc821e](https://github.com/contentful/marketplace-partner-apps/commit/efc821e602f7fb016a14e0a87121e72cb0215f76))
+
+## [1.6.2](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.6.1...thrillworks-flex-fields-app-v1.6.2) (2026-06-18)
+
+
+### Reverts
+
+* fix(cloudinary): keep widget open for multi-insert on multi-asset fields [] ([#8394](https://github.com/contentful/marketplace-partner-apps/issues/8394)) ([ad1e2ac](https://github.com/contentful/marketplace-partner-apps/commit/ad1e2ace943d72ad31294c045c9090c41923a813))
+
+## [1.6.1](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.6.0...thrillworks-flex-fields-app-v1.6.1) (2026-06-17)
+
+
+### Bug Fixes
+
+* keep flexfields bundle under 10 MB AppBundle limit [] ([#8391](https://github.com/contentful/marketplace-partner-apps/issues/8391)) ([66e1b44](https://github.com/contentful/marketplace-partner-apps/commit/66e1b448ba8349cb446f6ed8925e2a47fbb82a64))
+
+## [1.6.0](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.5.0...thrillworks-flex-fields-app-v1.6.0) (2026-06-17)
+
+
+### Features
+
+* **flexfields:** split bundle to stay well under 10 MB AppBundle API limit [] ([#8348](https://github.com/contentful/marketplace-partner-apps/issues/8348)) ([51cdcbb](https://github.com/contentful/marketplace-partner-apps/commit/51cdcbb72a7aa82c4b6605090722c0cd73aa08e1))
+
+
+### Bug Fixes
+
+* **cloudinary:** keep widget open for multi-insert on multi-asset fields [] ([#8377](https://github.com/contentful/marketplace-partner-apps/issues/8377)) ([982c52f](https://github.com/contentful/marketplace-partner-apps/commit/982c52fc6ae294b68410277f08487ffe0c84ce6b))
+
+## [1.5.0](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.4.0...thrillworks-flex-fields-app-v1.5.0) (2026-06-10)
+
+
+### Features
+
+* **flexfields:** add condition types, fix external references, Live Preview, and deploy failure [] ([#8313](https://github.com/contentful/marketplace-partner-apps/issues/8313)) ([25cbf17](https://github.com/contentful/marketplace-partner-apps/commit/25cbf17d560a2b6d1c1f001e29dd6c2816bc6c3e))
+
+## [1.4.0](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.3.3...thrillworks-flex-fields-app-v1.4.0) (2026-06-04)
+
+
+### Features
+
+* [flex field] Add Contentful App to Main Navigation ([#7921](https://github.com/contentful/marketplace-partner-apps/issues/7921)) ([17de2c4](https://github.com/contentful/marketplace-partner-apps/commit/17de2c432727903090cb5acef21e5555a417ae01))
+
+## [1.3.3](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.3.2...thrillworks-flex-fields-app-v1.3.3) (2026-03-31)
+
+
+### Bug Fixes
+
+* **deps:** bump axios from 1.13.1 to 1.13.5 in /apps/flexfields ([#7784](https://github.com/contentful/marketplace-partner-apps/issues/7784)) ([943f9ba](https://github.com/contentful/marketplace-partner-apps/commit/943f9ba7e47ccc6bb5768a1666b556b6bd7af2b4))
+* **deps:** bump flatted from 3.3.3 to 3.4.2 in /apps/flexfields ([#7969](https://github.com/contentful/marketplace-partner-apps/issues/7969)) ([e441387](https://github.com/contentful/marketplace-partner-apps/commit/e44138725e01a03e5beb959237fa9c95a3f5a8d1))
+* **deps:** bump js-yaml from 4.1.0 to 4.1.1 in /apps/flexfields ([#7344](https://github.com/contentful/marketplace-partner-apps/issues/7344)) ([5b83c8f](https://github.com/contentful/marketplace-partner-apps/commit/5b83c8f08458664d23811b4301972c76fcbd6180))
+* **deps:** bump mdast-util-to-hast from 13.2.0 to 13.2.1 in /apps/flexfields ([#7414](https://github.com/contentful/marketplace-partner-apps/issues/7414)) ([5b10b05](https://github.com/contentful/marketplace-partner-apps/commit/5b10b05ee73f538c4a2109fcffd83d1fe66337ce))
+* **deps:** bump qs from 6.14.0 to 6.14.1 in /apps/flexfields ([#7605](https://github.com/contentful/marketplace-partner-apps/issues/7605)) ([9d184b2](https://github.com/contentful/marketplace-partner-apps/commit/9d184b2d1c1f1bde5534cb899aeacb23099b256e))
+* **deps:** bump qs from 6.14.1 to 6.14.2 in /apps/flexfields ([#7824](https://github.com/contentful/marketplace-partner-apps/issues/7824)) ([8f5b319](https://github.com/contentful/marketplace-partner-apps/commit/8f5b319242ccebdfe9deec3d6bc464621cdd0a55))
+* **deps:** Bump rollup from 4.44.1 to 4.59.0 in /apps/flexfields ([#7878](https://github.com/contentful/marketplace-partner-apps/issues/7878)) ([70eaa9d](https://github.com/contentful/marketplace-partner-apps/commit/70eaa9d563bdfc542865112ba8ed161ea61e6f20))
+* **deps:** bump validator from 13.15.20 to 13.15.23 in /apps/flexfields ([#7420](https://github.com/contentful/marketplace-partner-apps/issues/7420)) ([9b14db3](https://github.com/contentful/marketplace-partner-apps/commit/9b14db3801dc3b1623c0c53c453a9ec1b937af38))
+* show selected values in multiselect input [] ([#8061](https://github.com/contentful/marketplace-partner-apps/issues/8061)) ([b0738f4](https://github.com/contentful/marketplace-partner-apps/commit/b0738f4220df657f31c307a562661ae8edfb310b))
+
+## [1.3.2](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.3.1...thrillworks-flex-fields-app-v1.3.2) (2025-10-16)
+
+
+### Bug Fixes
+
+* **deps:** bump @contentful/app-sdk from 4.37.0 to 4.39.0 in /apps/flexfields in the production-dependencies group ([#6000](https://github.com/contentful/marketplace-partner-apps/issues/6000)) ([05375a7](https://github.com/contentful/marketplace-partner-apps/commit/05375a7fee73f03c50a6c0b050f68f1985dea75c))
+* **deps:** bump @contentful/app-sdk from 4.39.0 to 4.40.0 in /apps/flexfields in the production-dependencies group ([#6055](https://github.com/contentful/marketplace-partner-apps/issues/6055)) ([df7e94f](https://github.com/contentful/marketplace-partner-apps/commit/df7e94f012df3350a04877bb1c3a05b62872269d))
+* **deps:** bump @contentful/app-sdk from 4.40.0 to 4.41.0 in /apps/flexfields in the production-dependencies group ([#6107](https://github.com/contentful/marketplace-partner-apps/issues/6107)) ([db8eba0](https://github.com/contentful/marketplace-partner-apps/commit/db8eba0bdad17e124607bcd32a066f785d33123e))
+* **deps:** bump axios from 1.11.0 to 1.12.0 in /apps/flexfields ([#6530](https://github.com/contentful/marketplace-partner-apps/issues/6530)) ([7df6c54](https://github.com/contentful/marketplace-partner-apps/commit/7df6c54c3a52c3dc6c41b534f447a643bd48ae03))
+* **deps:** bump vite from 5.4.19 to 5.4.20 in /apps/flexfields ([#6434](https://github.com/contentful/marketplace-partner-apps/issues/6434)) ([b9baeb3](https://github.com/contentful/marketplace-partner-apps/commit/b9baeb3dc448982e8540ed88ccb507920d2181c4))
+
 ## [1.3.1](https://github.com/contentful/marketplace-partner-apps/compare/thrillworks-flex-fields-app-v1.3.0...thrillworks-flex-fields-app-v1.3.1) (2025-08-01)
 
 

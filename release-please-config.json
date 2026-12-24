@@ -2,6 +2,9 @@
   "pull-request-title-pattern": "chore: release ${component} ${version}",
   "separate-pull-requests": true,
   "packages": {
+    "apps/abtasty": {
+      "release-type": "node"
+    },
     "apps/adapt-essentials-asset-fields": {
       "release-type": "node"
     },
@@ -20,6 +23,9 @@
     "apps/cloudinary2": {
       "release-type": "node"
     },
+    "apps/content-auditor": {
+      "release-type": "node"
+    },
     "apps/convox": {
       "release-type": "node"
     },
@@ -27,6 +33,9 @@
       "release-type": "node"
     },
     "apps/flexfields": {
+      "release-type": "node"
+    },
+    "apps/global-find-replace": {
       "release-type": "node"
     },
     "apps/frontify": {
@@ -50,13 +59,25 @@
     "apps/intershop": {
       "release-type": "node"
     },
+    "apps/launchdarkly": {
+      "release-type": "node"
+    },
     "apps/livestory": {
       "release-type": "node"
     },
     "apps/lottie-preview": {
       "release-type": "node"
     },
+    "apps/mediaflow": {
+      "release-type": "node"
+    },
+    "apps/page-tree": {
+      "release-type": "node"
+    },
     "apps/raster": {
+      "release-type": "node"
+    },
+    "apps/role-auto-tagger": {
       "release-type": "node"
     },
     "apps/sfmc-studio": {
@@ -86,7 +107,7 @@
     "apps/vwo-fme": {
       "release-type": "node"
     },
-    "apps/wix": {
+    "apps/markup-ai": {
       "release-type": "node"
     },
     "apps/xillio-transcreate": {

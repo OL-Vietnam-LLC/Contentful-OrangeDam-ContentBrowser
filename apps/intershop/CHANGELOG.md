@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.0.25](https://github.com/contentful/marketplace-partner-apps/compare/intershop-connector-v1.0.24...intershop-connector-v1.0.25) (2025-12-16)
+
+
+### Bug Fixes
+
+* Flat Category Selection Implementation & Update new api specs [] ([#7520](https://github.com/contentful/marketplace-partner-apps/issues/7520)) ([e603ef7](https://github.com/contentful/marketplace-partner-apps/commit/e603ef7a944f8d49f3145ec14642e8bab530fe9e))
+
+## [1.0.24](https://github.com/contentful/marketplace-partner-apps/compare/intershop-connector-v1.0.23...intershop-connector-v1.0.24) (2025-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump the production-dependencies group in /apps/intershop with 2 updates ([#7223](https://github.com/contentful/marketplace-partner-apps/issues/7223)) ([451678b](https://github.com/contentful/marketplace-partner-apps/commit/451678b9210cbb9948c904a1a5158ec6a5d291f0))
+* **deps:** bump the production-dependencies group in /apps/intershop with 4 updates ([#6975](https://github.com/contentful/marketplace-partner-apps/issues/6975)) ([1ee8348](https://github.com/contentful/marketplace-partner-apps/commit/1ee8348ef31e498cfd20d6d76f2f2f0cf25ab7f7))
+
+## [1.0.23](https://github.com/contentful/marketplace-partner-apps/compare/intershop-connector-v1.0.22...intershop-connector-v1.0.23) (2025-10-16)
+
+
+### Bug Fixes
+
+* **deps:** bump @contentful/app-sdk from 4.37.0 to 4.39.0 in /apps/intershop in the production-dependencies group ([#6002](https://github.com/contentful/marketplace-partner-apps/issues/6002)) ([5b5e7e2](https://github.com/contentful/marketplace-partner-apps/commit/5b5e7e2b87ea93ecb8595992906d8230d9b522a9))
+* **deps:** bump @contentful/app-sdk from 4.39.0 to 4.40.0 in /apps/intershop in the production-dependencies group ([#6048](https://github.com/contentful/marketplace-partner-apps/issues/6048)) ([0af934a](https://github.com/contentful/marketplace-partner-apps/commit/0af934a60cd14052d3bcd352217e73913aca67ec))
+* **deps:** bump @contentful/app-sdk from 4.40.0 to 4.41.0 in /apps/intershop in the production-dependencies group ([#6075](https://github.com/contentful/marketplace-partner-apps/issues/6075)) ([9ee66b0](https://github.com/contentful/marketplace-partner-apps/commit/9ee66b0c9a4e45b3661de3ba62a270d5d00ba5d3))
+* **deps:** bump @contentful/app-sdk from 4.41.0 to 4.41.1 in /apps/intershop in the production-dependencies group ([#6184](https://github.com/contentful/marketplace-partner-apps/issues/6184)) ([fe2efdb](https://github.com/contentful/marketplace-partner-apps/commit/fe2efdb303ca47fe74bc76de571aa612017fb143))
+* **deps:** bump axios from 1.11.0 to 1.12.0 in /apps/intershop ([#6521](https://github.com/contentful/marketplace-partner-apps/issues/6521)) ([3605631](https://github.com/contentful/marketplace-partner-apps/commit/36056311e73e7eb6995c5d11d6b2c183b2c651be))
+
 ## [1.0.22](https://github.com/contentful/marketplace-partner-apps/compare/intershop-connector-v1.0.21...intershop-connector-v1.0.22) (2025-08-01)
 
 

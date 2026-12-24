@@ -1,5 +1,35 @@
 # Changelog
 
+## [1.0.15](https://github.com/contentful/marketplace-partner-apps/compare/bynder-content-workflow-v1.0.14...bynder-content-workflow-v1.0.15) (2026-06-18)
+
+
+### Bug Fixes
+
+* **deps:** bump esbuild, @vitejs/plugin-react, vite and vitest in /apps/bynder-content-workflow ([#8322](https://github.com/contentful/marketplace-partner-apps/issues/8322)) ([7cfccde](https://github.com/contentful/marketplace-partner-apps/commit/7cfccdec494314ebe13c8dec8d03bc880b3865ee))
+* **deps:** bump qs from 6.14.2 to 6.15.2 in /apps/bynder-content-workflow ([#8225](https://github.com/contentful/marketplace-partner-apps/issues/8225)) ([f5af2e0](https://github.com/contentful/marketplace-partner-apps/commit/f5af2e0009c39b2c5c0449fdd468f70f19669256))
+* **deps:** bump tmp and @contentful/app-scripts in /apps/bynder-content-workflow ([#8251](https://github.com/contentful/marketplace-partner-apps/issues/8251)) ([faa88bd](https://github.com/contentful/marketplace-partner-apps/commit/faa88bd05de0065bed900e640eddf3938a2269f4))
+* **deps:** bump uuid from 9.0.1 to 14.0.0 ([#8211](https://github.com/contentful/marketplace-partner-apps/issues/8211)) ([83aa77d](https://github.com/contentful/marketplace-partner-apps/commit/83aa77d0ab2a8416678472fcfb5a741f7138717a))
+* **deps:** bump uuid from 9.0.1 to 14.0.0 in /apps/bynder-content-workflow ([#8158](https://github.com/contentful/marketplace-partner-apps/issues/8158)) ([5f13852](https://github.com/contentful/marketplace-partner-apps/commit/5f13852b1744fca84e2c9b5739b94d6655345e05))
+
+## [1.0.14](https://github.com/contentful/marketplace-partner-apps/compare/bynder-content-workflow-v1.0.13...bynder-content-workflow-v1.0.14) (2026-04-30)
+
+
+### Bug Fixes
+
+* Fail to map Component -&gt; Reference field [GC-7555] ([#8162](https://github.com/contentful/marketplace-partner-apps/issues/8162)) ([bddb6d8](https://github.com/contentful/marketplace-partner-apps/commit/bddb6d895948886900b2993b8a22bcf984def62d))
+
+## [1.0.13](https://github.com/contentful/marketplace-partner-apps/compare/bynder-content-workflow-v1.0.12...bynder-content-workflow-v1.0.13) (2026-04-09)
+
+
+### Bug Fixes
+
+* **deps:** bump axios from 1.13.1 to 1.13.5 in /apps/bynder-content-workflow ([#7788](https://github.com/contentful/marketplace-partner-apps/issues/7788)) ([16b32aa](https://github.com/contentful/marketplace-partner-apps/commit/16b32aaceb50b5c6f5e24f8030a7120970b77223))
+* **deps:** bump qs from 6.14.0 to 6.14.1 in /apps/bynder-content-workflow ([#7575](https://github.com/contentful/marketplace-partner-apps/issues/7575)) ([277fef8](https://github.com/contentful/marketplace-partner-apps/commit/277fef8ac1ce5e87d9f82d0e6c1fb7c9c0583baa))
+* **deps:** bump qs from 6.14.1 to 6.14.2 in /apps/bynder-content-workflow ([#7831](https://github.com/contentful/marketplace-partner-apps/issues/7831)) ([466d4f9](https://github.com/contentful/marketplace-partner-apps/commit/466d4f9f9c65d9fb3cd3e0fd771288335a920d05))
+* **deps:** Bump rollup from 4.46.2 to 4.59.0 in /apps/bynder-content-workflow ([#7881](https://github.com/contentful/marketplace-partner-apps/issues/7881)) ([2aa0539](https://github.com/contentful/marketplace-partner-apps/commit/2aa0539894ac639ea4fd1672d0fe16d2fb812de7))
+* **deps:** bump validator from 13.15.20 to 13.15.23 in /apps/bynder-content-workflow ([#7422](https://github.com/contentful/marketplace-partner-apps/issues/7422)) ([186a1cf](https://github.com/contentful/marketplace-partner-apps/commit/186a1cfae6cd9947ee4e38adf1296417895fe63f))
+* Prevent template 404s from crashing the template mappings listing [GC-7554] ([#7920](https://github.com/contentful/marketplace-partner-apps/issues/7920)) ([a37a26f](https://github.com/contentful/marketplace-partner-apps/commit/a37a26fbb180700098f6b5f03351b58cbc36d7bb))
+
 ## [1.0.12](https://github.com/contentful/marketplace-partner-apps/compare/bynder-content-workflow-v1.0.11...bynder-content-workflow-v1.0.12) (2025-08-01)
 
 

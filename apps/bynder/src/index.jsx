@@ -1,0 +1,305 @@
+import pick from 'lodash/pick';
+import { setup } from '@contentful/dam-app-base';
+import { FIELDS_TO_PERSIST } from '../utils/constants';
+import { transformAsset as transformAssetUtil } from '../utils/transformAsset';
+
+import logo from './logo.svg';
+
+const CTA = 'Select a file on Bynder';
+const BYNDER_BASE_URL = 'https://d8ejoa1fys2rk.cloudfront.net';
+const BYNDER_SDK_URL = `${BYNDER_BASE_URL}/5.0.5/modules/compactview/bynder-compactview-5-latest.js`;
+
+const FIELD_SELECTION = `
+  databaseId
+  type
+  tags
+  orientation
+  description
+  isArchived
+  fileSize
+  height
+  width
+  copyright
+  extensions
+  createdBy
+  isWatermarked
+  isLimitedUse
+  isPublic
+  brandId
+  name
+  publishedAt
+  updatedAt
+  createdAt
+  files
+  originalUrl
+  textMetaproperties {
+    name
+    value
+  }
+  ... on Video {
+    previewUrls,
+    streamingLinks {
+      dash,
+      hls
+    }
+  }
+`;
+
+const validAssetTypes = ['image', 'audio', 'document', 'video'];
+
+function makeThumbnail(resource) {
+  // Try thumbnail sources in order of preference
+  // Use the original image if no other thumbnails are avilable
+  const thumbnail = resource.thumbnails?.thul || resource.thumbnails?.webimage || resource.src || resource.original;
+
+  const url = typeof thumbnail === 'string' ? thumbnail : undefined;
+  const alt = `${resource.name} - ${resource.id}`;
+
+  return [url, alt];
+}
+
+function prepareBynderHTML() {
+  return `
+    <div class="dialog-container">
+      <div id="bynder-compactview" style="overflow-x:auto;width:100%;" />
+    </div>      
+  `;
+}
+
+function transformAsset(asset, selected) {
+  // Reuse shared transform utility
+  return transformAssetUtil(asset, {
+    selectedFile: selected.selectedFile,
+    filterFields: false, // Don't filter - return all fields for dialog
+    addSrc: false, // Don't add src - not needed in dialog context
+  });
+}
+
+function checkMessageEvent(e) {
+  if (e.origin !== BYNDER_BASE_URL) {
+    e.stopImmediatePropagation();
+  }
+}
+
+function renderDialog(sdk) {
+  const config = sdk.parameters.invocation;
+  const { assetTypes, bynderURL, compactViewMode, modeOverrideFields } = config;
+
+  // --- Bynder Mode Override Logic ---
+  // 1. Parse override field list (comma-separated, trimmed)
+  // 2. Get current field machine name
+  // 3. If field is in override list, use opposite mode; else use default
+  // 4. Valid modes: 'MultiSelect', 'SingleSelectFile'
+  let effectiveMode = compactViewMode ?? 'MultiSelect';
+  if (modeOverrideFields && typeof sdk.ids.field === 'string') {
+    // Remove all whitespace before splitting
+    const overrideList = modeOverrideFields.replace(/\s+/g, '').split(',').filter(Boolean);
+    const fieldMachineName = sdk.ids.field;
+    if (overrideList.includes(fieldMachineName)) {
+      // Switch to the opposite mode
+      effectiveMode = compactViewMode === 'MultiSelect' ? 'SingleSelectFile' : 'MultiSelect';
+    }
+  }
+
+  let types = [];
+  if (!assetTypes) {
+    // We default to just images in this fallback since this is the behavior the App had in its initial release
+    types = ['IMAGE'];
+  } else {
+    types = assetTypes
+      .trim()
+      .split(',')
+      .map((type) => type.toUpperCase());
+  }
+
+  const script = document.createElement('script');
+  script.src = BYNDER_SDK_URL;
+  script.async = true;
+  document.body.appendChild(script);
+
+  const container = document.createElement('div');
+  container.innerHTML = prepareBynderHTML(config);
+  document.body.appendChild(container);
+
+  sdk.window.startAutoResizer();
+
+  window.addEventListener('message', checkMessageEvent);
+
+  function onSuccess(assets, selected) {
+    sdk.close(Array.isArray(assets) ? assets.map((asset) => transformAsset(asset, selected)) : []);
+    window.removeEventListener('message', checkMessageEvent);
+  }
+
+  script.addEventListener('load', () => {
+    window.BynderCompactView.open({
+      language: 'en_US',
+      mode: effectiveMode,
+      assetTypes: types,
+      portal: { url: bynderURL, editable: true },
+      assetFieldSelection: FIELD_SELECTION,
+      container: document.getElementById('bynder-compactview'),
+      onSuccess,
+      selectedAssets: config.selectedAssets,
+    });
+  });
+}
+
+async function openDialog(sdk, _currentValue, config) {
+  const parameters = { ...config };
+
+  if (config.prefillSelectedAssets === 'Yes') {
+    const assetIds = _currentValue.map((asset) => asset.id);
+    parameters.selectedAssets = assetIds;
+  } else {
+    parameters.selectedAssets = [];
+  }
+
+  const result = await sdk.dialogs.openCurrentApp({
+    position: 'center',
+    title: CTA,
+    shouldCloseOnOverlayClick: true,
+    shouldCloseOnEscapePress: true,
+    parameters,
+    width: 'fullWidth',
+    minHeight: '70vh',
+  });
+
+  if (!Array.isArray(result)) {
+    if (config.prefillSelectedAssets === 'Yes') {
+      return null;
+    } else {
+      return [];
+    }
+  }
+
+  return result.map((item) => ({
+    ...pick(item, FIELDS_TO_PERSIST),
+    src: item.thumbnails && item.thumbnails.webimage,
+  }));
+}
+
+function isDisabled() {
+  return false;
+}
+
+function validateParameters({ bynderURL, assetTypes }) {
+  const hasValidProtocol = bynderURL.startsWith('https://');
+  const isHTMLSafe = ['"', '<', '>'].every((unsafe) => !bynderURL.includes(unsafe));
+
+  if (!hasValidProtocol || !isHTMLSafe) {
+    return 'Provide a valid Bynder URL.';
+  }
+
+  const types = assetTypes
+    .trim()
+    .split(',')
+    .map((type) => type.trim());
+  const isAssetTypesValid = types.every((type) => validAssetTypes.includes(type));
+
+  if (!isAssetTypesValid) {
+    return `Only valid asset types may be selected: ${validAssetTypes.join(',')}`;
+  }
+  return null;
+}
+
+async function customUpdateStateValue({ currentValue, result, config }, updateStateValue) {
+  if (config.prefillSelectedAssets === 'Yes') {
+    if (result) await updateStateValue(result);
+  } else {
+    if (Array.isArray(result) && result.length > 0) {
+      const newValue = [...(currentValue || []), ...result];
+
+      await updateStateValue(newValue);
+    }
+  }
+}
+
+function getAdditionalData(resource) {
+  return {
+    primary: resource.name,
+    secondary: resource.id,
+  };
+}
+
+setup({
+  cta: CTA,
+  name: 'Bynder',
+  logo,
+  color: '#0af',
+  description:
+    'The Bynder app is a widget that allows editors to select media from their Bynder account. Select or upload a file on Bynder and designate the assets that you want your entry to reference.',
+  parameterDefinitions: [
+    {
+      id: 'bynderURL',
+      type: 'Symbol',
+      name: 'Bynder URL',
+      description: 'Provide Bynder URL of your account.',
+      required: true,
+    },
+    {
+      id: 'assetTypes',
+      type: 'Symbol',
+      name: 'Asset types',
+      description: 'Choose which types of assets can be selected.',
+      default: validAssetTypes.join(','),
+      required: true,
+    },
+    {
+      id: 'compactViewMode',
+      name: 'Compact View Mode',
+      type: 'List',
+      value: 'MultiSelect,SingleSelectFile',
+      default: 'MultiSelect',
+      description:
+        'MultiSelect is the best choice for most customers. If you specifically need access to dynamic transformations, use SingleSelectFile mode. (Note that with SingleSelectFile mode, you will likely need to change your frontend to reference the specific transformations chosen by your content editors.)',
+      required: true,
+    },
+    {
+      id: 'modeOverrideFields',
+      name: 'Compact View Mode Override for Fields',
+      type: 'Symbol',
+      description:
+        'Comma-separated list of field machine names to override the default mode. If default is MultiSelect, these fields will use SingleSelectFile, and vice versa.',
+      required: false,
+    },
+    {
+      id: 'prefillSelectedAssets',
+      name: 'Prefill Selected Assets',
+      type: 'List',
+      value: 'No,Yes',
+      default: 'No',
+      description: 'Determines whether the selected assets will be prefilled when opening the asset picker.',
+    },
+    {
+      id: 'clientId',
+      type: 'Symbol',
+      name: 'Bynder Client ID',
+      description: 'The OAuth2 client ID for Bynder API access (required for external references and asset tracker).',
+      required: false,
+    },
+    {
+      id: 'clientSecret',
+      type: 'Symbol',
+      name: 'Bynder Client Secret',
+      description: 'The OAuth2 client secret for Bynder API access (required for external references and asset tracker).',
+      required: false,
+    },
+    {
+      id: 'syncIsPublicAcrossLocales',
+      name: 'Sync isPublic Across Locales',
+      type: 'List',
+      value: 'Yes,No',
+      default: 'Yes',
+      description:
+        'When enabled (Yes), the isPublic flag will be synchronized across all locales to ensure consistent asset visibility. If an asset is public in one locale, it will be public in all locales. When disabled (No), each locale maintains its own isPublic value from Bynder.',
+      required: true,
+    },
+  ],
+  makeThumbnail,
+  renderDialog,
+  openDialog,
+  isDisabled,
+  validateParameters,
+  customUpdateStateValue,
+  getAdditionalData,
+});

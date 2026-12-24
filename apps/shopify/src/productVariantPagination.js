@@ -4,6 +4,7 @@ import sortBy from 'lodash/sortBy';
 import { productVariantDataTransformer, productsToVariantsTransformer } from './dataTransformer';
 import { makeShopifyClient } from './skuResolvers';
 import { convertProductToBase64 } from './utils/base64';
+import { retryWithBackoff } from './utils/retry';
 
 const PER_PAGE = 20;
 
@@ -147,6 +148,44 @@ class Pagination {
                   }
                 }
               }
+              adjacentVariants {
+                id
+                title
+                sku
+                availableForSale
+                image {
+                  id
+                  url
+                  altText
+                }
+              }
+              selectedOrFirstAvailableVariant {
+                id
+                title
+                sku
+                availableForSale
+                price {
+                  amount
+                  currencyCode
+                }
+                image {
+                  id
+                  url
+                  altText
+                }
+              }
+              encodedVariantAvailability
+              encodedVariantExistence
+              options(first: 10) {
+                name
+                optionValues {
+                  id
+                  name
+                  firstSelectableVariant {
+                    id
+                  }
+                }
+              }
             }
             cursor
           }
@@ -164,7 +203,9 @@ class Pagination {
       query: queryStr,
     };
 
-    const response = await this.shopifyClient.request(query, { variables });
+    const response = await retryWithBackoff(async () => {
+      return await this.shopifyClient.request(query, { variables });
+    });
 
     // Update cursor and hasNextPage for next pagination
     const pageInfo = response.data.products.pageInfo;
@@ -262,6 +303,44 @@ class Pagination {
                   }
                 }
               }
+              adjacentVariants {
+                id
+                title
+                sku
+                availableForSale
+                image {
+                  id
+                  url
+                  altText
+                }
+              }
+              selectedOrFirstAvailableVariant {
+                id
+                title
+                sku
+                availableForSale
+                price {
+                  amount
+                  currencyCode
+                }
+                image {
+                  id
+                  url
+                  altText
+                }
+              }
+              encodedVariantAvailability
+              encodedVariantExistence
+              options(first: 10) {
+                name
+                optionValues {
+                  id
+                  name
+                  firstSelectableVariant {
+                    id
+                  }
+                }
+              }
             }
             cursor
           }
@@ -279,7 +358,9 @@ class Pagination {
       query: queryStr,
     };
 
-    const response = await this.shopifyClient.request(query, { variables });
+    const response = await retryWithBackoff(async () => {
+      return await this.shopifyClient.request(query, { variables });
+    });
 
     // Update cursor and hasNextPage for next pagination
     const pageInfo = response.data.products.pageInfo;

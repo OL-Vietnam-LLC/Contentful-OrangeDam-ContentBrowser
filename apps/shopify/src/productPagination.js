@@ -1,6 +1,7 @@
 import { productDataTransformer } from './dataTransformer';
 import BasePagination from './basePagination';
 import { convertProductToBase64 } from './utils/base64';
+import { retryWithBackoff } from './utils/retry';
 
 const makePagination = async (sdk) => {
   const pagination = new BasePagination({
@@ -67,6 +68,44 @@ const makePagination = async (sdk) => {
                     }
                   }
                 }
+                adjacentVariants {
+                  id
+                  title
+                  sku
+                  availableForSale
+                  image {
+                    id
+                    url
+                    altText
+                  }
+                }
+                selectedOrFirstAvailableVariant {
+                  id
+                  title
+                  sku
+                  availableForSale
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  image {
+                    id
+                    url
+                    altText
+                  }
+                }
+                encodedVariantAvailability
+                encodedVariantExistence
+                options(first: 10) {
+                  name
+                  optionValues {
+                    id
+                    name
+                    firstSelectableVariant {
+                      id
+                    }
+                  }
+                }
               }
               cursor
             }
@@ -84,7 +123,9 @@ const makePagination = async (sdk) => {
         query: queryStr,
       };
 
-      const response = await this.shopifyClient.request(query, { variables });
+      const response = await retryWithBackoff(async () => {
+        return await this.shopifyClient.request(query, { variables });
+      });
 
       // Update cursor for next page
       if (response.data.products.pageInfo.hasNextPage) {

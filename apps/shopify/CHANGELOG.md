@@ -1,5 +1,72 @@
 # Changelog
 
+## [2.3.1](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.3.0...shopify-sku-v2.3.1) (2026-06-22)
+
+
+### Bug Fixes
+
+* **deps:** bump @babel/plugin-transform-modules-systemjs from 7.28.5 to 7.29.4 in /apps/shopify ([#8193](https://github.com/contentful/marketplace-partner-apps/issues/8193)) ([2577b34](https://github.com/contentful/marketplace-partner-apps/commit/2577b34ad7c2ed64d42c85d753705af626b218a1))
+* **deps:** bump brace-expansion in /apps/shopify ([#8046](https://github.com/contentful/marketplace-partner-apps/issues/8046)) ([a3fbadf](https://github.com/contentful/marketplace-partner-apps/commit/a3fbadfbc18c1616ac2ed72627e7bdf30db62a12))
+* **deps:** bump shell-quote and concurrently in /apps/shopify ([#8308](https://github.com/contentful/marketplace-partner-apps/issues/8308)) ([989138b](https://github.com/contentful/marketplace-partner-apps/commit/989138b243f8aed594ec65f100af2da13ba44850))
+* **deps:** bump tar and @contentful/app-scripts in /apps/shopify ([#8349](https://github.com/contentful/marketplace-partner-apps/issues/8349)) ([9e6ae0d](https://github.com/contentful/marketplace-partner-apps/commit/9e6ae0df1e84d249abe1e8c6ad03e3e40f6d863e))
+
+## [2.3.0](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.2.2...shopify-sku-v2.3.0) (2026-04-23)
+
+
+### Features
+
+* allow configuring Shopify Storefront API version [] ([#8156](https://github.com/contentful/marketplace-partner-apps/issues/8156)) ([b8a8b68](https://github.com/contentful/marketplace-partner-apps/commit/b8a8b68d97898f452b05045335efb777bab5743c))
+
+
+### Bug Fixes
+
+* **deps:** bump picomatch in /apps/shopify ([#8003](https://github.com/contentful/marketplace-partner-apps/issues/8003)) ([94b8d3e](https://github.com/contentful/marketplace-partner-apps/commit/94b8d3e6fabaf4445c50f29fcba914df030d39e2))
+* **deps:** bump yaml from 1.10.2 to 1.10.3 in /apps/shopify ([#8006](https://github.com/contentful/marketplace-partner-apps/issues/8006)) ([99505f7](https://github.com/contentful/marketplace-partner-apps/commit/99505f792609cbd8d5b5d85b34817c3db6f655ee))
+
+## [2.2.2](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.2.1...shopify-sku-v2.2.2) (2026-03-23)
+
+
+### Bug Fixes
+
+* add Storefront API 2024-10 Product fields [ZEND-7709] ([#7954](https://github.com/contentful/marketplace-partner-apps/issues/7954)) ([aa28a4d](https://github.com/contentful/marketplace-partner-apps/commit/aa28a4d83c65c337dbda25f76fd397690e432472))
+* **deps:** bump ajv from 6.12.6 to 6.14.0 in /apps/shopify ([#7839](https://github.com/contentful/marketplace-partner-apps/issues/7839)) ([67442e5](https://github.com/contentful/marketplace-partner-apps/commit/67442e581d1dd6744c04396571e09b043ba8fc02))
+* **deps:** bump axios from 1.12.0 to 1.13.5 in /apps/shopify ([#7760](https://github.com/contentful/marketplace-partner-apps/issues/7760)) ([e130726](https://github.com/contentful/marketplace-partner-apps/commit/e130726b0dabe959633771afaed7db498f056ba6))
+* **deps:** bump flatted from 3.3.3 to 3.4.1 in /apps/shopify ([#7944](https://github.com/contentful/marketplace-partner-apps/issues/7944)) ([45a0fa2](https://github.com/contentful/marketplace-partner-apps/commit/45a0fa2fac73500789a945b437d124da2f43e554))
+* **deps:** bump flatted from 3.4.1 to 3.4.2 in /apps/shopify ([#7970](https://github.com/contentful/marketplace-partner-apps/issues/7970)) ([2bcb137](https://github.com/contentful/marketplace-partner-apps/commit/2bcb137022b32dcb2be4e783bedc46b80c732aa2))
+* **deps:** bump qs from 6.14.0 to 6.14.1 in /apps/shopify ([#7581](https://github.com/contentful/marketplace-partner-apps/issues/7581)) ([d78799e](https://github.com/contentful/marketplace-partner-apps/commit/d78799e3318cf9b122074e137b13a913ec4a8ef1))
+* **deps:** bump qs from 6.14.1 to 6.14.2 in /apps/shopify ([#7800](https://github.com/contentful/marketplace-partner-apps/issues/7800)) ([c9e8824](https://github.com/contentful/marketplace-partner-apps/commit/c9e88244c2d8c58a6e2404ed3a6195a6a8a6b32c))
+* **deps:** bump rollup from 4.44.1 to 4.59.0 in /apps/shopify ([#7859](https://github.com/contentful/marketplace-partner-apps/issues/7859)) ([ddc4360](https://github.com/contentful/marketplace-partner-apps/commit/ddc4360a9a4cc36d56b864c9bf69711d5f51a74e))
+
+## [2.2.1](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.2.0...shopify-sku-v2.2.1) (2025-12-02)
+
+
+### Bug Fixes
+
+* **shopify:** resolver functions return fallback data for errors [ZEND-7254] ([#7372](https://github.com/contentful/marketplace-partner-apps/issues/7372)) ([cd1fff2](https://github.com/contentful/marketplace-partner-apps/commit/cd1fff2fad3c76d1d0c3ecb0dc55629fa1fc0e1f))
+* **shopify:** server-side environments [ZEND-7254] ([#7419](https://github.com/contentful/marketplace-partner-apps/issues/7419)) ([8d0558c](https://github.com/contentful/marketplace-partner-apps/commit/8d0558ca8a494073c87d0d4476d7df5a48b272ba))
+
+## [2.2.0](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.1.6...shopify-sku-v2.2.0) (2025-11-20)
+
+
+### Features
+
+* **request retry:** implement retry logic for GraphQL requests to shopify [ZEND-7254] ([#7369](https://github.com/contentful/marketplace-partner-apps/issues/7369)) ([e4564c8](https://github.com/contentful/marketplace-partner-apps/commit/e4564c8df162b5db5b3d42a4384821b203c7b38b))
+
+
+### Bug Fixes
+
+* **deps:** bump js-yaml in /apps/shopify ([#7361](https://github.com/contentful/marketplace-partner-apps/issues/7361)) ([d887520](https://github.com/contentful/marketplace-partner-apps/commit/d887520a362202ba1011b3707de030bb856623a2))
+
+## [2.1.6](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.1.5...shopify-sku-v2.1.6) (2025-10-16)
+
+
+### Bug Fixes
+
+* **deps:** bump axios from 1.11.0 to 1.12.0 in /apps/shopify ([#6515](https://github.com/contentful/marketplace-partner-apps/issues/6515)) ([c04d6e9](https://github.com/contentful/marketplace-partner-apps/commit/c04d6e9aecaec8f2122945afcf5a9dc00e4e5d5e))
+* **deps:** bump core-js from 3.44.0 to 3.45.0 in /apps/shopify in the production-dependencies group ([#6004](https://github.com/contentful/marketplace-partner-apps/issues/6004)) ([c974c2c](https://github.com/contentful/marketplace-partner-apps/commit/c974c2ce399aa790ac960210c76de856ee42e249))
+* **deps:** bump core-js from 3.45.0 to 3.45.1 in /apps/shopify in the production-dependencies group ([#6233](https://github.com/contentful/marketplace-partner-apps/issues/6233)) ([6c957d1](https://github.com/contentful/marketplace-partner-apps/commit/6c957d132309301e4710c2c1118a791457ca1da8))
+* **deps:** bump core-js from 3.45.1 to 3.46.0 in /apps/shopify in the production-dependencies group ([#6823](https://github.com/contentful/marketplace-partner-apps/issues/6823)) ([11ee73b](https://github.com/contentful/marketplace-partner-apps/commit/11ee73b8d1a68b6a90d68b036fe89f153a42ae05))
+
 ## [2.1.5](https://github.com/contentful/marketplace-partner-apps/compare/shopify-sku-v2.1.4...shopify-sku-v2.1.5) (2025-08-01)
 
 

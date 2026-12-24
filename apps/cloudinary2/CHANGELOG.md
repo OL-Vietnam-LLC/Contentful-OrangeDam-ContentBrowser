@@ -1,5 +1,123 @@
 # Changelog
 
+## [1.5.1](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.5.0...cloudinary-assets-v1.5.1) (2026-10-21)
+
+
+### Bug Fixes
+
+* **cloudinary2:** preserve custom CNAME delivery for edited assets [] ([#8440](https://github.com/contentful/marketplace-partner-apps/issues/8440)) ([cee42bf](https://github.com/contentful/marketplace-partner-apps/commit/cee42bf94942a0e92ff030fd0b8a512d8b069027))
+* **deps:** bump @contentful/react-apps-toolkit from 1.2.16 to 1.2.23 in /apps/cloudinary2 ([#8537](https://github.com/contentful/marketplace-partner-apps/issues/8537)) ([8b8447d](https://github.com/contentful/marketplace-partner-apps/commit/8b8447dbc5223bca4a403323c2c33ec955705f79))
+* **deps:** bump the production-dependencies group in /apps/cloudinary2 with 3 updates ([#8465](https://github.com/contentful/marketplace-partner-apps/issues/8465)) ([4779ea6](https://github.com/contentful/marketplace-partner-apps/commit/4779ea6cced03a35bf6f3c093eeb0319004c6c63))
+
+## [1.5.0](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.6...cloudinary-assets-v1.5.0) (2026-06-25)
+
+
+### Features
+
+* **cloudinary:** add sidebar multi-field picker for batch asset assignment [ES-380] ([#8447](https://github.com/contentful/marketplace-partner-apps/issues/8447)) ([c3ea9d4](https://github.com/contentful/marketplace-partner-apps/commit/c3ea9d4f0b3edd7857c2c6c02d071e87c3e8174f))
+
+## [1.4.6](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.5...cloudinary-assets-v1.4.6) (2026-06-22)
+
+
+### Bug Fixes
+
+* **deps:** bump tmp and @contentful/app-scripts in /apps/cloudinary2 ([#8249](https://github.com/contentful/marketplace-partner-apps/issues/8249)) ([691281d](https://github.com/contentful/marketplace-partner-apps/commit/691281de24c36cd6be3d1cc0f9a598de5c8500e8))
+
+## [1.4.5](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.4...cloudinary-assets-v1.4.5) (2026-06-22)
+
+
+### Bug Fixes
+
+* **cloudinary2:** use static poster for long video thumbnails [] ([#8399](https://github.com/contentful/marketplace-partner-apps/issues/8399)) ([68bcb5c](https://github.com/contentful/marketplace-partner-apps/commit/68bcb5cc8e11f7b71beef6cbcd1d915866e6adb6))
+* **deps:** bump axios from 1.13.5 to 1.15.0 in /apps/cloudinary2 ([#8139](https://github.com/contentful/marketplace-partner-apps/issues/8139)) ([4e15f3d](https://github.com/contentful/marketplace-partner-apps/commit/4e15f3dc01ce06bfe5a6fd7d44ab0ea52cd6e07d))
+* **deps:** bump axios from 1.13.5 to 1.15.0 in /apps/cloudinary2 ([#8139](https://github.com/contentful/marketplace-partner-apps/issues/8139)) ([d8ac147](https://github.com/contentful/marketplace-partner-apps/commit/d8ac147f3caf075f7d2af29fe25184de9e102821))
+* **deps:** bump esbuild, @vitejs/plugin-react, vite and vitest in /apps/cloudinary2 ([#8334](https://github.com/contentful/marketplace-partner-apps/issues/8334)) ([533f1d1](https://github.com/contentful/marketplace-partner-apps/commit/533f1d1ed0e24ec6c2c3259edca7164362e535ec))
+* **deps:** bump lodash from 4.17.23 to 4.18.1 in /apps/cloudinary2 ([#8115](https://github.com/contentful/marketplace-partner-apps/issues/8115)) ([dcdc3ca](https://github.com/contentful/marketplace-partner-apps/commit/dcdc3ca7b5648de83a73ae9ef918cbe832c164ff))
+* **deps:** bump qs from 6.14.2 to 6.15.2 in /apps/cloudinary2 ([#8241](https://github.com/contentful/marketplace-partner-apps/issues/8241)) ([ac91d36](https://github.com/contentful/marketplace-partner-apps/commit/ac91d36c902c88f255a0ac1113a1493cfc4cd9c6))
+
+## [1.4.4](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.3...cloudinary-assets-v1.4.4) (2026-06-18)
+
+
+### Reverts
+
+* fix(cloudinary): keep widget open for multi-insert on multi-asset fields [] ([#8394](https://github.com/contentful/marketplace-partner-apps/issues/8394)) ([ad1e2ac](https://github.com/contentful/marketplace-partner-apps/commit/ad1e2ace943d72ad31294c045c9090c41923a813))
+
+## [1.4.3](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.2...cloudinary-assets-v1.4.3) (2026-06-17)
+
+
+### Bug Fixes
+
+* **cloudinary:** keep widget open for multi-insert on multi-asset fields [] ([#8377](https://github.com/contentful/marketplace-partner-apps/issues/8377)) ([982c52f](https://github.com/contentful/marketplace-partner-apps/commit/982c52fc6ae294b68410277f08487ffe0c84ce6b))
+
+## [1.4.2](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.1...cloudinary-assets-v1.4.2) (2026-05-20)
+
+
+### Bug Fixes
+
+* **cloudinary2:** restore saved crop transformation on image editor reopen [ES-282] ([#8203](https://github.com/contentful/marketplace-partner-apps/issues/8203)) ([fbab6f6](https://github.com/contentful/marketplace-partner-apps/commit/fbab6f60a79c172d07f9d6bb974952d31a426e6a))
+
+## [1.4.1](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.4.0...cloudinary-assets-v1.4.1) (2026-05-07)
+
+
+### Bug Fixes
+
+* **cloudinary2:** undefined in video thumbnail URLs [ES-229] ([#8181](https://github.com/contentful/marketplace-partner-apps/issues/8181)) ([f2e6e45](https://github.com/contentful/marketplace-partner-apps/commit/f2e6e451888c92684d2f9c9226f473683a352cfd))
+* **deps:** bump picomatch in /apps/cloudinary2 ([#7983](https://github.com/contentful/marketplace-partner-apps/issues/7983)) ([56ce7c2](https://github.com/contentful/marketplace-partner-apps/commit/56ce7c214a181aa3d5099f850975eb26e6987828))
+
+## [1.4.0](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.3.1...cloudinary-assets-v1.4.0) (2026-03-04)
+
+
+### Features
+
+* cloudinary show asset button only [] ([#7923](https://github.com/contentful/marketplace-partner-apps/issues/7923)) ([013a523](https://github.com/contentful/marketplace-partner-apps/commit/013a52328d09a181d5af9c980ac90a46f7f39966))
+
+
+### Bug Fixes
+
+* cloudinary start folder help text + placeholder [ZEND-7289] ([#7434](https://github.com/contentful/marketplace-partner-apps/issues/7434)) ([c4181c7](https://github.com/contentful/marketplace-partner-apps/commit/c4181c7610677d782a4d4bcea155f6d3c3276da0))
+* cloudinary-search-filter [CLD-1234] ([#7365](https://github.com/contentful/marketplace-partner-apps/issues/7365)) ([196095d](https://github.com/contentful/marketplace-partner-apps/commit/196095d48708a455b85c30f48cc8814040824511))
+* **deps:** bump axios from 1.12.2 to 1.13.5 in /apps/cloudinary2 ([#7785](https://github.com/contentful/marketplace-partner-apps/issues/7785)) ([39b4884](https://github.com/contentful/marketplace-partner-apps/commit/39b48844b16f2c1b3cab2f07440e03712d03a6e6))
+* **deps:** bump contentful-management from 11.62.0 to 11.63.0 in /apps/cloudinary2 in the production-dependencies group ([#7221](https://github.com/contentful/marketplace-partner-apps/issues/7221)) ([cb56d27](https://github.com/contentful/marketplace-partner-apps/commit/cb56d2774f95550b2107fa6559a4aa8d74afe180))
+* **deps:** bump lodash from 4.17.21 to 4.17.23 in /apps/cloudinary2 ([#7721](https://github.com/contentful/marketplace-partner-apps/issues/7721)) ([8de83ac](https://github.com/contentful/marketplace-partner-apps/commit/8de83ac6d05173d18b7c0142dc968bb848517990))
+* **deps:** bump qs from 6.14.0 to 6.14.1 in /apps/cloudinary2 ([#7579](https://github.com/contentful/marketplace-partner-apps/issues/7579)) ([91c6f9b](https://github.com/contentful/marketplace-partner-apps/commit/91c6f9b75fa15cbc7eab319e89707e4434ecd6d1))
+* **deps:** bump qs from 6.14.1 to 6.14.2 in /apps/cloudinary2 ([#7828](https://github.com/contentful/marketplace-partner-apps/issues/7828)) ([ad635f7](https://github.com/contentful/marketplace-partner-apps/commit/ad635f78ec28398528a37e6e53774d87d017af5b))
+* **deps:** Bump rollup from 4.44.1 to 4.59.0 in /apps/cloudinary2 ([#7883](https://github.com/contentful/marketplace-partner-apps/issues/7883)) ([dd60bc0](https://github.com/contentful/marketplace-partner-apps/commit/dd60bc088e8138858c7f78cceb0138210ac1834b))
+* **deps:** bump the production-dependencies group in /apps/cloudinary2 with 3 updates ([#6965](https://github.com/contentful/marketplace-partner-apps/issues/6965)) ([b19f871](https://github.com/contentful/marketplace-partner-apps/commit/b19f871369427c29d6f136d0d6a9ebb5ca7f88f9))
+
+
+### Reverts
+
+* clarify cloudinary starting folder syntax [ZEND-7289] ([#7433](https://github.com/contentful/marketplace-partner-apps/issues/7433)) ([97ea10c](https://github.com/contentful/marketplace-partner-apps/commit/97ea10ce0125363cefc1a9f4ef184b22a0f704cc))
+
+## [1.3.2](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.3.1...cloudinary-assets-v1.3.2) (2025-12-03)
+
+
+### Bug Fixes
+
+* cloudinary-search-filter [CLD-1234] ([#7365](https://github.com/contentful/marketplace-partner-apps/issues/7365)) ([196095d](https://github.com/contentful/marketplace-partner-apps/commit/196095d48708a455b85c30f48cc8814040824511))
+* **deps:** bump contentful-management from 11.62.0 to 11.63.0 in /apps/cloudinary2 in the production-dependencies group ([#7221](https://github.com/contentful/marketplace-partner-apps/issues/7221)) ([cb56d27](https://github.com/contentful/marketplace-partner-apps/commit/cb56d2774f95550b2107fa6559a4aa8d74afe180))
+* **deps:** bump the production-dependencies group in /apps/cloudinary2 with 3 updates ([#6965](https://github.com/contentful/marketplace-partner-apps/issues/6965)) ([b19f871](https://github.com/contentful/marketplace-partner-apps/commit/b19f871369427c29d6f136d0d6a9ebb5ca7f88f9))
+
+## [1.3.1](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.3.0...cloudinary-assets-v1.3.1) (2025-10-10)
+
+
+### Bug Fixes
+
+* **cloudinary2:** image editor overlays bug fix [ZEND-7047] ([#6750](https://github.com/contentful/marketplace-partner-apps/issues/6750)) ([c6e76f2](https://github.com/contentful/marketplace-partner-apps/commit/c6e76f2e5c7c45c77a865e021731cb74d9b96acb))
+
+## [1.3.0](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.2.1...cloudinary-assets-v1.3.0) (2025-10-08)
+
+
+### Features
+
+* cld media editing and filters [CLD-6128] ([#6128](https://github.com/contentful/marketplace-partner-apps/issues/6128)) ([b4f4f41](https://github.com/contentful/marketplace-partner-apps/commit/b4f4f412addb2a46053b81d74d7ba7ae5505205b))
+
+
+### Bug Fixes
+
+* bug with url construction of cloudinary assets [INTEG-3024] ([#6129](https://github.com/contentful/marketplace-partner-apps/issues/6129)) ([1953fe3](https://github.com/contentful/marketplace-partner-apps/commit/1953fe3cf75a5780a886fd4e704fddbe832cc077))
+* **deps:** bump axios from 1.11.0 to 1.12.0 in /apps/cloudinary2 ([#6536](https://github.com/contentful/marketplace-partner-apps/issues/6536)) ([ba83c48](https://github.com/contentful/marketplace-partner-apps/commit/ba83c48ce040e08d7fd26ace21adabae37765129))
+
 ## [1.2.1](https://github.com/contentful/marketplace-partner-apps/compare/cloudinary-assets-v1.2.0...cloudinary-assets-v1.2.1) (2025-08-01)
 
 
